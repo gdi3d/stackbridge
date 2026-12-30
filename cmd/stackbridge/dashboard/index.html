@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StackBridge</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell">
+      <div class="masthead-row">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+            <path d="m5 11 11-6 11 6-11 6-11-6Zm0 5 11 6 11-6M5 21l11 6 11-6"/>
+          </svg>
+          <div>
+            <p class="eyebrow">Host dashboard</p>
+            <h1>StackBridge</h1>
+          </div>
+        </div>
+        <div class="masthead-controls">
+          <label class="theme-control">Theme
+            <span class="select-wrap">
+              <select id="theme">
+                <option value="system">System</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+              </select>
+            </span>
+          </label>
+          <button id="approval-notifications" type="button" hidden>Enable notifications</button>
+          <p id="connection" role="status" data-state="connecting">Connecting…</p>
+        </div>
+      </div>
+      <p class="intro">Review requests and follow what’s running on your host.</p>
+    </div>
+  </header>
+  <main class="shell dashboard">
+    <details id="approvals" class="panel">
+      <summary>Pending approvals <span id="count"></span></summary>
+      <div class="approvals-body">
+        <p id="review-status" role="status" data-state="loading">Loading approvals…</p>
+        <div id="review-list"></div>
+      </div>
+    </details>
+    <section class="panel logs" aria-label="Logs">
+      <div class="log-tabs" role="tablist" aria-label="Log views">
+        <button id="activity-tab" type="button" role="tab" aria-selected="true" aria-controls="activity">Activity</button>
+        <button id="builds-tab" type="button" role="tab" aria-selected="false" aria-controls="builds" tabindex="-1">Build logs</button>
+      </div>
+      <div id="activity" role="tabpanel" aria-labelledby="activity-tab">
+        <div class="controls log-filters">
+          <label>Project
+            <span class="select-wrap">
+              <select id="activity-project"><option value="">All projects</option></select>
+            </span>
+          </label>
+        </div>
+        <div class="console">
+          <div class="console-label" id="activity-label">Host output</div>
+          <div id="activity-output" class="console-output" role="region" aria-labelledby="activity-label" aria-busy="true" tabindex="0">Loading activity…</div>
+        </div>
+      </div>
+      <div id="builds" role="tabpanel" aria-labelledby="builds-tab" hidden>
+        <div class="controls log-filters">
+          <label>Project
+            <span class="select-wrap">
+              <select id="project"><option value="">Select a project</option></select>
+            </span>
+          </label>
+          <label>Build
+            <span class="select-wrap">
+              <select id="build" disabled><option value="">Latest build</option></select>
+            </span>
+          </label>
+        </div>
+        <div class="console">
+          <div class="console-label" id="build-label">Build output</div>
+          <pre id="build-output" class="console-output" aria-labelledby="build-label" tabindex="0">Select a project to see its build logs.</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

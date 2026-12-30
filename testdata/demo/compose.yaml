@@ -1,0 +1,28 @@
+services:
+  app:
+    build:
+      context: .
+    environment:
+      DEMO_MESSAGE: "${DEMO_MESSAGE:-hello from stackbridge}"
+    command: ["sh", "-c", 'echo "$$DEMO_MESSAGE"; while true; do sleep 60; done']
+    stop_grace_period: 1s
+    healthcheck:
+      test: ["CMD", "test", "-f", "/workspace-fixture/compose.yaml"]
+      interval: 2s
+      timeout: 1s
+      retries: 5
+    volumes:
+      - .:/workspace-fixture:ro
+    volumes_from:
+      - store:ro
+    ports:
+      - target: 8080
+        host_ip: 127.0.0.1
+  store:
+    image: docker.io/library/alpine:3.22
+    command: ["sh", "-c", "echo inherited-marker >/data/marker.txt; exec sleep 600"]
+    stop_grace_period: 1s
+    volumes:
+      - data:/data
+volumes:
+  data: {}

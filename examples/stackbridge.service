@@ -1,0 +1,15 @@
+[Unit]
+Description=StackBridge for registered development projects
+
+[Service]
+Type=simple
+# Replace with the absolute path selected during setup.
+Environment=STACKBRIDGE_ROOT=/path/to/stackbridge/.stackbridge
+ExecStart=%h/.local/bin/stackbridge serve
+Restart=on-failure
+RestartSec=3s
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

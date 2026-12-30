@@ -1,0 +1,18 @@
+dir = "~/dev/example"
+compose_files = ["compose.yaml"]
+env_files = []
+profiles = []
+services = ["app", "db"]
+images = ["build:local", "postgres:16*"]
+allow_build = true
+allow_reset_data = false
+max_log_lines = 2000
+ports = "localhost-only"
+limits = { cpus = 2.0, memory = "2g" }
+# git_common_dir = "~/dev/example-parent/.git" # linked worktrees only
+
+[allow]
+cap_add = []
+mounts = []
+external_volumes = []
+external_networks = []
